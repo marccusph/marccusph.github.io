@@ -7,7 +7,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sectionById=id=>SECTIONS.find(s=>s.id===id);
 const CATS=SECTIONS.filter(s=>s.id!=='home');
 const EMAIL='marccusph@gmail.com';
-const H1='Marketing & Branding Product';
+const H1='Marketing & Branding & Product.';
 let ROUTE={sec:null,proj:null};
 const A=(window.anime&&!matchMedia('(prefers-reduced-motion: reduce)').matches)?window.anime:null;
 if(A) document.documentElement.classList.add('ajs');
@@ -31,7 +31,7 @@ function footer(){
 
 /* ---------- home ---------- */
 function renderHome(){
-  const lines=['Marketing &','Branding','Product'].map((l,i)=>`<span class="ln l${i+1}">${chars(l)}</span>`).join('');
+  const lines=['Marketing &','Branding &','Product.'].map((l,i)=>`<span class="ln l${i+1}">${chars(l)}</span>`).join('');
   const cells=CATS.map((s,i)=>`<a class="cell rv" style="--d:${i*70}ms" href="${href(s.id)}">${catIcon(s)}<span class="nm">${esc(t(s.id))}</span></a>`).join('')+
     `<button class="cell rv" style="--d:${CATS.length*70}ms" data-copy>${svg('mail')}<span class="nm">${esc(t('contact'))}</span></button>`;
   return header()+
@@ -144,7 +144,7 @@ function renderPage(base,at){
   const s=sectionById(ROUTE.sec);
   document.documentElement.lang=LANG==='ptbr'?'pt-BR':'en';
   document.getElementById('page').innerHTML=ROUTE.sec==='home'?renderHome():renderCategory(s);
-  document.title=ROUTE.sec==='home'?'Marccus Alves — '+H1:(s.titleKey?t(s.titleKey):t(s.id))+' — Marccus Alves';
+  document.title=ROUTE.sec==='home'?'Marccus Alves — '+H1.replace(/\.$/,''):(s.titleKey?t(s.titleKey):t(s.id))+' — Marccus Alves';
   observe(base);
   mountDeck(s,at);
 }

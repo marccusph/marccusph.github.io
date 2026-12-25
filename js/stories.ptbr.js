@@ -154,13 +154,13 @@ window.STORY_PTBR = {
   },
 
   'marketing|Laboratório CheckUp': {
-    role: 'Redação Publicitária · Campanhas · Identidade Visual',
+    role: 'Redação Publicitária · Campanhas · Branding',
     period: 'Brasil',
     title: 'Várias frentes para um laboratório de diagnóstico',
     paragraphs: [
       "O Laboratório CheckUp é uma empresa de medicina e diagnóstico de Uberlândia, no Brasil. Meu trabalho lá é versátil e muda conforme a necessidade da marca.",
-      "Ele passa por redação publicitária, campanhas de marketing e campanhas de comunicação. Comunicação em saúde precisa ser correta e fácil de entender, por isso cada peça parte do que o paciente precisa saber.",
-      "O próximo passo é a atualização da identidade visual, para que a marca e as campanhas falem a mesma língua."
+      "Ele passa por redação publicitária, campanhas de marketing, campanhas de comunicação e projetos de branding.",
+      "Comunicação em saúde precisa ser correta e fácil de entender, por isso cada peça parte do que o paciente precisa saber."
     ]
   },
 

@@ -196,13 +196,13 @@ window.PROJECT_STORIES = {
   },
 
   'marketing|Laboratório CheckUp': {
-    role: 'Copywriting \u00b7 Campaigns \u00b7 Visual Identity',
+    role: 'Copywriting \u00b7 Campaigns \u00b7 Branding',
     period: 'Brazil',
     title: 'Many disciplines for one diagnostics lab',
     paragraphs: [
       "Laborat\u00f3rio CheckUp is a medicine and diagnostics lab in Uberl\u00e2ndia, Brazil. My work there is versatile and changes with what the brand needs at each moment.",
-      "It covers copywriting, marketing campaigns and communication campaigns. Health communication has to be accurate and easy to understand, so every piece starts with what the patient needs to know.",
-      "The next step is an update of the visual identity, so that the brand and its campaigns speak the same language."
+      "It covers copywriting, marketing campaigns, communication campaigns and branding projects.",
+      "Health communication has to be accurate and easy to understand, so every piece starts with what the patient needs to know."
     ],
     links: [
       { type:'site', url:'https://checkupmedicina.com.br/' }
