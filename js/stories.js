@@ -8,9 +8,9 @@ window.PROJECT_STORIES = {
     period: 'Portugal',
     title: 'Building marketing engines for AI products',
     paragraphs: [
-      "At Darkmatter AI Labs, I operate at the intersection of marketing operations, product marketing and strategic planning, across AI products, B2B ventures and private equity.",
-      "My work spans the full go-to-market lifecycle, designing brand positioning, shaping product messaging, and running paid acquisition across search and social channels.",
-      "It's the kind of role where data meets storytelling, and where launch strategy, demand generation and budget decisions are guided by what the numbers say and what the brand needs to become."
+      "At Darkmatter AI Labs, I operated at the intersection of marketing operations, product marketing and strategic planning, across AI products, B2B ventures and private equity.",
+      "My work spanned the full go-to-market lifecycle, designing brand positioning, shaping product messaging, and running paid acquisition across search and social channels.",
+      "It was the kind of role where data met storytelling, and where launch strategy, demand generation and budget decisions were guided by what the numbers said and what the brand needed to become."
     ],
     links: [
       { type:'site', url:'https://darkmatter.is/', label:'darkmatter.is' },
@@ -84,7 +84,7 @@ window.PROJECT_STORIES = {
       "Restaurant marketing is storytelling you can taste: every campaign had to feel as warm and generous as the brand itself."
     ],
     links: [
-      { type:'site', url:'https://www.mammajamma.com.br' },
+      { type:'site', url:'https://mammajamma.com.br' },
       { type:'instagram', url:'https://www.instagram.com/mammapizzeria/' }
     ]
   },
@@ -147,6 +147,80 @@ window.PROJECT_STORIES = {
     paragraphs: [
       "At Estúdio Equilíbrio, a premium fitness and Pilates studio, I led the marketing strategy with a clear objective: turn brand positioning into sustainable business growth.",
       "My work covered the entire marketing funnel, from strategic planning and content development to social media management and paid media execution. By aligning communication, customer acquisition and brand experience, we strengthened the studio's market presence and generated the highest new client acquisition results in its history: proof that when positioning, content and media work as one system, growth follows — especially in relationship-driven businesses where trust and customer experience play a central role."
+    ]
+  },
+
+  'marketing|Musa Foods': {
+    role: 'Social Media',
+    period: 'Portugal',
+    title: 'Running a food brand\u2019s Instagram end to end',
+    paragraphs: [
+      "Musa Foods is a fresh food brand in Portugal, with a\u00e7a\u00ed at its core. I run its Instagram from end to end.",
+      "That covers content planning, post creation, copywriting, community management and paid ads. I also manage the designer who works on the account, keeping every piece aligned with the brand's visual identity.",
+      "The work is ongoing. With planning, design, community and ads under one lead, what we learn from one post shapes the next."
+    ],
+    links: [
+      { type:'instagram', url:'https://www.instagram.com/musa.foods/' }
+    ]
+  },
+
+  'marketing|Dori Finance': {
+    role: 'Marketing Ops',
+    period: 'Portugal & UK',
+    title: 'Marketing a fintech from Portugal to the UK',
+    paragraphs: [
+      "Dori Finance builds AI agents that take care of finance operations for small businesses. The MVP was validated in Portugal, and the UK comes next.",
+      "I look after marketing ops: communication strategy, newsletter creation, website creation and growth initiatives. I also plan the CEO-led content, which puts the product's point of view in the voice of the person building it.",
+      "Entering a new market means going back to the message, the channels and the content plan. That is the stage we are in now."
+    ],
+    links: [
+      { type:'site', url:'https://dorifinance.com/' },
+      { type:'linkedin', url:'https://www.linkedin.com/company/dori-finance' }
+    ]
+  },
+
+  'marketing|Feat Social': {
+    role: 'Operations Manager',
+    period: 'Brazil, Portugal & USA',
+    title: 'Improving how an agency works',
+    paragraphs: [
+      "Feat Social is a digital marketing agency based in S\u00e3o Paulo. As Operations Manager, I work on how the agency runs: its processes, its tools and the path a project takes from the first sales conversation to delivery.",
+      "The role covers process improvement, AI applied to daily tasks, commercial operations and marketing ops.",
+      "The goal is to give the team clear routines and less manual work, freeing up hours for strategy and creative."
+    ],
+    links: [
+      { type:'site', url:'https://featsocial.com.br/' },
+      { type:'instagram', url:'https://www.instagram.com/featsocial/' },
+      { type:'linkedin', url:'https://www.linkedin.com/company/feat-social' }
+    ]
+  },
+
+  'marketing|Laboratório CheckUp': {
+    role: 'Copywriting \u00b7 Campaigns \u00b7 Visual Identity',
+    period: 'Brazil',
+    title: 'Many disciplines for one diagnostics lab',
+    paragraphs: [
+      "Laborat\u00f3rio CheckUp is a medicine and diagnostics lab in Uberl\u00e2ndia, Brazil. My work there is versatile and changes with what the brand needs at each moment.",
+      "It covers copywriting, marketing campaigns and communication campaigns. Health communication has to be accurate and easy to understand, so every piece starts with what the patient needs to know.",
+      "The next step is an update of the visual identity, so that the brand and its campaigns speak the same language."
+    ],
+    links: [
+      { type:'site', url:'https://checkupmedicina.com.br/' }
+    ]
+  },
+
+  'marketing|O Tal Catering': {
+    role: 'Social Media \u00b7 Marketing Tactics',
+    period: 'Portugal',
+    title: 'Social media and marketing for a catering company in Porto',
+    paragraphs: [
+      "O Tal Catering is a catering company in Porto that serves corporate events, weddings and private parties.",
+      "I look after its social media and the marketing tactics that support sales.",
+      "People choose a caterer by the food they see and by the confidence that the day will run well. The content works on both."
+    ],
+    links: [
+      { type:'site', url:'https://otalcatering.pt/' },
+      { type:'instagram', url:'https://www.instagram.com/otalcatering/' }
     ]
   },
 

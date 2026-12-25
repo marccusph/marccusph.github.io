@@ -9,9 +9,9 @@ window.STORY_PTBR = {
     period: 'Portugal',
     title: 'Construindo motores de marketing para produtos de IA',
     paragraphs: [
-      "Na Darkmatter AI Labs, atuo na interseção entre operações de marketing, marketing de produto e planejamento estratégico, em produtos de IA, negócios B2B e private equity.",
-      "Meu trabalho cobre todo o ciclo de go-to-market: construir a base de martech e CRM do zero, desenhar frameworks de atribuição e mensuração, moldar o posicionamento e a mensagem do produto e gerir aquisição paga em canais de busca e social.",
-      "É o tipo de função em que dados encontram narrativa, e onde a estratégia de lançamento, a geração de demanda e as decisões de orçamento são guiadas pelo que os números dizem e pelo que a marca precisa se tornar."
+      "Na Darkmatter AI Labs, atuei na interseção entre operações de marketing, marketing de produto e planejamento estratégico, em produtos de IA, negócios B2B e private equity.",
+      "Meu trabalho cobriu todo o ciclo de go-to-market: construir a base de martech e CRM do zero, desenhar frameworks de atribuição e mensuração, moldar o posicionamento e a mensagem do produto e gerir aquisição paga em canais de busca e social.",
+      "Foi o tipo de função em que dados encontraram narrativa, e onde a estratégia de lançamento, a geração de demanda e as decisões de orçamento foram guiadas pelo que os números diziam e pelo que a marca precisava se tornar."
     ],
     links: [ null, { label:'Agentes' } ]
   },
@@ -117,6 +117,61 @@ window.STORY_PTBR = {
     paragraphs: [
       "No Estúdio Equilíbrio, um estúdio premium de fitness e Pilates, liderei a estratégia de marketing com um objetivo claro: transformar o posicionamento da marca em crescimento sustentável do negócio.",
       "Meu trabalho cobriu todo o funil de marketing, do planejamento estratégico e desenvolvimento de conteúdo à gestão de redes sociais e execução de mídia paga. Ao alinhar comunicação, aquisição de clientes e experiência de marca, fortalecemos a presença do estúdio no mercado e geramos a maior aquisição de novos clientes da sua história: prova de que, quando posicionamento, conteúdo e mídia funcionam como um só sistema, o crescimento vem junto — especialmente em negócios movidos por relacionamento, em que a confiança e a experiência do cliente têm papel central."
+    ]
+  },
+
+  'marketing|Musa Foods': {
+    role: 'Social Media',
+    period: 'Portugal',
+    title: 'O Instagram de uma marca de alimentos, de ponta a ponta',
+    paragraphs: [
+      "A Musa Foods é uma marca de alimentos frescos em Portugal, com o açaí como carro-chefe. Eu cuido do Instagram dela de ponta a ponta.",
+      "Isso inclui planejamento de conteúdo, criação dos posts, legendas, gestão da comunidade e anúncios. Também faço a gestão do designer que atende a conta, para manter cada peça alinhada à identidade visual da marca.",
+      "O trabalho continua ativo. Com planejamento, design, comunidade e mídia sob a mesma liderança, o que aprendemos em um post orienta o próximo."
+    ]
+  },
+
+  'marketing|Dori Finance': {
+    role: 'Marketing Ops',
+    period: 'Portugal e Reino Unido',
+    title: 'O marketing de uma fintech, de Portugal ao Reino Unido',
+    paragraphs: [
+      "A Dori Finance cria agentes de IA que cuidam das operações financeiras de pequenas empresas. O MVP foi validado em Portugal, e o próximo mercado é o Reino Unido.",
+      "Cuido de marketing ops: estratégia de comunicação, criação de newsletter, criação de site e iniciativas de growth. Também planejo o conteúdo CEO-led, que apresenta o ponto de vista do produto na voz de quem o constrói.",
+      "Entrar em um novo mercado exige rever a mensagem, os canais e o plano de conteúdo. É nessa etapa que estamos agora."
+    ]
+  },
+
+  'marketing|Feat Social': {
+    role: 'Gerente de Operações',
+    period: 'Brasil, Portugal e EUA',
+    title: 'Melhorando a forma como uma agência trabalha',
+    paragraphs: [
+      "A Feat Social é uma agência de marketing digital de São Paulo. Como Operations Manager, trabalho em como a agência funciona: os processos, as ferramentas e o caminho de um projeto, da primeira conversa comercial até a entrega.",
+      "A função cobre melhoria de processos, otimização do dia a dia com IA, comercial e marketing ops.",
+      "O objetivo é dar ao time rotinas claras e menos trabalho manual, liberando horas para estratégia e criação."
+    ]
+  },
+
+  'marketing|Laboratório CheckUp': {
+    role: 'Redação Publicitária · Campanhas · Identidade Visual',
+    period: 'Brasil',
+    title: 'Várias frentes para um laboratório de diagnóstico',
+    paragraphs: [
+      "O Laboratório CheckUp é uma empresa de medicina e diagnóstico de Uberlândia, no Brasil. Meu trabalho lá é versátil e muda conforme a necessidade da marca.",
+      "Ele passa por redação publicitária, campanhas de marketing e campanhas de comunicação. Comunicação em saúde precisa ser correta e fácil de entender, por isso cada peça parte do que o paciente precisa saber.",
+      "O próximo passo é a atualização da identidade visual, para que a marca e as campanhas falem a mesma língua."
+    ]
+  },
+
+  'marketing|O Tal Catering': {
+    role: 'Social Media · Táticas de Marketing',
+    period: 'Portugal',
+    title: 'Social media e marketing para uma empresa de catering no Porto',
+    paragraphs: [
+      "O Tal Catering é uma empresa de catering do Porto que atende eventos corporativos, casamentos e festas particulares.",
+      "Cuido das redes sociais e das táticas de marketing que apoiam as vendas.",
+      "As pessoas escolhem um catering pela comida que veem e pela confiança de que o evento vai dar certo. O conteúdo trabalha esses dois pontos."
     ]
   },
 
@@ -289,5 +344,9 @@ window.THEME_PTBR = {
   'Artisanal Ice Creams':'Sorvetes Artesanais',
   'Fresh Foods':'Alimentos Frescos',
   'SaaS':'SaaS',
+  'Fintech':'Fintech',
+  'Diagnostics':'Diagnóstico',
+  'Catering':'Catering',
+  'Digital Marketing':'Marketing Digital',
   'Handmade Jewelry':'Joias Artesanais'
 };

@@ -1,36 +1,19 @@
 let LANG=localStorage.getItem('mk_lang')||'en';
 if(!LANGS.some(l=>l.code===LANG)) LANG='en';
-Object.assign(I18N.en,{scroll:'Scroll',contact:'Contact',close:'Close',cats:'Categories',copied:'Email copied',onmove:'On the move'});
-Object.assign(I18N.ptbr,{scroll:'Role',contact:'Contato',close:'Fechar',cats:'Categorias',copied:'E-mail copiado',onmove:'Na prática'});
+Object.assign(I18N.en,{scroll:'Scroll',contact:'Contact',close:'Close',cats:'Categories',copied:'Email copied',onmove:'On the move',dk_prev:'Previous project',dk_next:'Next project',dk_pause:'Pause rotation',dk_play:'Resume rotation',dk_all:'All projects'});
+Object.assign(I18N.ptbr,{scroll:'Role',contact:'Contato',close:'Fechar',cats:'Categorias',copied:'E-mail copiado',onmove:'Na prática',dk_prev:'Projeto anterior',dk_next:'Próximo projeto',dk_pause:'Pausar rotação',dk_play:'Retomar rotação',dk_all:'Todos os projetos'});
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sectionById=id=>SECTIONS.find(s=>s.id===id);
 const CATS=SECTIONS.filter(s=>s.id!=='home');
 const EMAIL='marccusph@gmail.com';
-const H1='Marketing & Branding Expert';
+const H1='Marketing & Branding Product';
 let ROUTE={sec:null,proj:null};
 const A=(window.anime&&!matchMedia('(prefers-reduced-motion: reduce)').matches)?window.anime:null;
 if(A) document.documentElement.classList.add('ajs');
 function chars(str){return String(str).split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="ch">'+esc(c)+'</span>').join('')+'</span>').join(' ');}
 
 function themeText(th){return (LANG==='ptbr'&&window.THEME_PTBR&&window.THEME_PTBR[th])?window.THEME_PTBR[th]:th;}
-function metaIcons(meta){
-  if(!meta) return '';
-  if(meta.icons) return '<span class="pc-icons">'+meta.icons.map(ic=>svg(ic)).join('')+'</span>';
-  return svg(meta.icon);
-}
-function baseStory(cat,name){const S=window.PROJECT_STORIES||{};return S[cat+'|'+name]||S[name];}
-const PROJECT_COVERS={'Nevata':'assets/nevata/cover.png','Musa':'assets/musa/cover.png','Tattool':'assets/tattool/cover.png','EL Jóias':'assets/eljoias/cover.png','Drummer':'assets/drummer/cover.jpg','Triathlete':'assets/triathlete/cover.jpg','Barista':'assets/barista/cover2.jpg','Motorcyclist':'assets/motorcyclist/cover.jpg'};
-function coverFor(cat,name){
-  if(PROJECT_COVERS[name]) return PROJECT_COVERS[name];
-  const g=(window.PROJECT_GALLERIES||{})[name];
-  if(g) return g.dir+(g.prefix||'page-')+String(1).padStart(g.pad||2,'0')+'.'+(g.ext||'jpg');
-  const s=baseStory(cat,name); if(!s) return null;
-  if(s.sidePhoto) return s.sidePhoto.src;
-  if(s.photos&&s.photos.length) return s.photos[0].src;
-  const tl=(s.timeline||[]).find(e=>e.img&&/\.jpe?g$/i.test(e.img));
-  return tl?tl.img:null;
-}
 const href=(sec,proj)=>'#/'+sec+(proj?'/'+encodeURIComponent(proj):'');
 function marks(cols,rows,cls){let h='';for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++)h+=`<i class="pl ${cls}" style="--x:${i/cols};--y:${j/rows}"></i>`;return h;}
 function catIcon(s){return svg(s.icon||'heart');}
@@ -48,7 +31,7 @@ function footer(){
 
 /* ---------- home ---------- */
 function renderHome(){
-  const lines=['Marketing &','Branding','Expert'].map((l,i)=>`<span class="ln l${i+1}">${chars(l)}</span>`).join('');
+  const lines=['Marketing &','Branding','Product'].map((l,i)=>`<span class="ln l${i+1}">${chars(l)}</span>`).join('');
   const cells=CATS.map((s,i)=>`<a class="cell rv" style="--d:${i*70}ms" href="${href(s.id)}">${catIcon(s)}<span class="nm">${esc(t(s.id))}</span></a>`).join('')+
     `<button class="cell rv" style="--d:${CATS.length*70}ms" data-copy>${svg('mail')}<span class="nm">${esc(t('contact'))}</span></button>`;
   return header()+
@@ -59,24 +42,14 @@ function renderHome(){
 }
 
 /* ---------- category (featured work) ---------- */
-function card(cat,name,i){
-  const meta=(window.PROJECT_META||{})[name];
-  const img=coverFor(cat,name), art=artFor(name);
-  const info=`<div class="cmeta"><div class="cm-l"><h3 class="ct">${esc(name)}</h3>${meta&&meta.theme?`<span class="tag">${esc(themeText(meta.theme))}</span>`:''}</div><span class="arw" aria-hidden="true">→</span></div>`;
-  const cover=img
-    ?`<div class="cover"><img src="${img}" alt="" loading="lazy" draggable="false" onerror="this.parentNode.classList.add('art','${art}');this.remove()">${info}</div>`
-    :`<div class="cover art ${art}"><span class="ico">${metaIcons(meta)}</span>${info}</div>`;
-  return `<a class="card" href="${href(cat,name)}"><div class="rv" style="--d:${(i%2)*90}ms">${cover}</div></a>`;
-}
 function renderCategory(s){
   const title=s.titleKey?t(s.titleKey):t(s.id);
   const nav=CATS.map(c=>`<a class="cell${c.id===s.id?' on':''}" href="${href(c.id)}">${catIcon(c)}<span class="nm">${esc(t(c.id))}</span></a>`).join('');
-  const list=s.projects||[];
   return header()+
   `<div class="cnav-wrap"><nav class="cnav">${nav}${marks(CATS.length,1,'pl-a')}</nav></div>
-  <section class="fw fw-${s.id}"><div class="fw-head"><h1 class="fw-t sp${title.length>14?' long':''}" aria-label="${esc(title)}">${chars(title)}</h1><span class="fw-n rv" style="--d:120ms">${String(list.length).padStart(2,'0')}</span></div>
+  <section class="fw fw-${s.id}"><div class="fw-head"><h1 class="fw-t sp${title.length>14?' long':''}" aria-label="${esc(title)}">${chars(title)}</h1></div>
     ${s.id==='offtopic'?`<p class="fw-sub rv" style="--d:180ms">${esc(t('offtopic_sub'))}</p>`:''}
-    <div class="cards">${list.map((p,i)=>card(s.id,p,i)).join('')}</div></section>`+footer();
+    <div class="rv" style="--d:120ms">${deckHTML(s)}</div></section>`+footer();
 }
 
 /* ---------- drawer (case) ---------- */
@@ -84,7 +57,7 @@ function caseBody(cat,name){
   const gallery=(window.PROJECT_GALLERIES||{})[name];
   const story=locStory(cat,name);
   if(gallery) return (story&&story.intro?'<div class="ss-body"><p>'+fmt(story.intro)+'</p></div>':'')+'<div class="x-gallery" id="xGallery"></div>';
-  if(!story) return '<p class="dr-lead">'+esc(t('d_soon'))+'</p><div class="ss-body"><p>'+esc(t('d_desc'))+'</p></div>';
+  if(!story||!(story.paragraphs||[]).length) return '<p class="dr-lead">'+esc(t('d_soon'))+'</p><div class="ss-body"><p>'+esc(t('d_desc'))+'</p></div>';
   const lead=(story.title&&cat!=='offtopic')?'<p class="dr-lead">'+esc(story.title)+'</p>':'';
   const text='<div class="ss-body">'+story.paragraphs.map(p=>'<p>'+fmt(p)+'</p>').join('')+'</div>';
   if(story.sidePhoto) return lead+'<div class="story-split">'+text+'<figure class="story-split-photo"><img src="'+story.sidePhoto.src+'" alt="'+esc(story.sidePhoto.label||'')+'" loading="lazy" draggable="false" oncontextmenu="return false"></figure></div>'+renderTimeline(story)+renderCollage(story)+renderLinks(story);
@@ -135,11 +108,6 @@ function reveal(el){
   }else if(el.classList.contains('gr')){
     animate(el.querySelectorAll('.pl'),{opacity:[0,1],scale:[0,1],rotate:[90,0],duration:1100,delay:stagger(40,{start:d}),ease:'outExpo'});
     animate(el.querySelectorAll('.cell'),{opacity:[0,1],translateY:[48,0],duration:1300,delay:stagger(90,{start:d+150}),ease:'outExpo',onComplete:done});
-  }else if(el.closest('.card')){
-    const cv=el.querySelector('.cover'), mt=el.querySelector('.cmeta');
-    animate(el,{opacity:[0,1],duration:300,delay:d,ease:'linear'});
-    animate(cv,{'--r':[100,0],duration:1500,delay:d,ease:'inOutExpo'});
-    animate(mt,{opacity:[0,1],translateY:[24,0],duration:1100,delay:d+650,ease:'outExpo',onComplete:done});
   }else{
     animate(el,{opacity:[0,1],translateY:[36,0],duration:1200,delay:d,ease:'outExpo',onComplete:done});
   }
@@ -172,12 +140,13 @@ function curtain(label,mid){
     .call(()=>{c.style.transformOrigin='50% 0%';})
     .add(c,{scaleY:[1,0],duration:800,ease:'inOutQuart',onComplete:()=>{c.style.pointerEvents='none';}},'-=120');
 }
-function renderPage(base){
+function renderPage(base,at){
   const s=sectionById(ROUTE.sec);
   document.documentElement.lang=LANG==='ptbr'?'pt-BR':'en';
   document.getElementById('page').innerHTML=ROUTE.sec==='home'?renderHome():renderCategory(s);
   document.title=ROUTE.sec==='home'?'Marccus Alves — '+H1:(s.titleKey?t(s.titleKey):t(s.id))+' — Marccus Alves';
   observe(base);
+  mountDeck(s,at);
 }
 function parseHash(){
   const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
@@ -187,15 +156,15 @@ function parseHash(){
 let FIRST=true;
 function route(){
   const r=parseHash();
-  const drawer=()=>{ROUTE.proj=r.proj;renderDrawer();};
+  const drawer=()=>{ROUTE.proj=r.proj;if(r.proj&&DECK)DECK.show(r.proj);renderDrawer();};
   if(r.sec!==ROUTE.sec){
-    const go=b=>{ROUTE.sec=r.sec;renderPage(b);window.scrollTo(0,0);drawer();};
+    const go=b=>{ROUTE.sec=r.sec;renderPage(b,r.proj);window.scrollTo(0,0);drawer();};
     go(FIRST?250:0);
     FIRST=false;return;
   }
   FIRST=false;drawer();
 }
-function setLang(code){LANG=code;localStorage.setItem('mk_lang',code);const y=window.scrollY;renderPage();document.querySelectorAll('#page .rv,#page .sp,#page .gr').forEach(el=>el.classList.add('in'));window.scrollTo(0,y);if(ROUTE.proj){const st=document.getElementById('drawer').scrollTop;renderDrawer();document.getElementById('drawer').scrollTop=st;}}
+function setLang(code){LANG=code;localStorage.setItem('mk_lang',code);const y=window.scrollY,at=DECK&&DECK.name;renderPage(0,at);if(DECK)DECK.settle();document.querySelectorAll('#page .rv,#page .sp,#page .gr').forEach(el=>el.classList.add('in'));window.scrollTo(0,y);if(ROUTE.proj){const st=document.getElementById('drawer').scrollTop;renderDrawer();document.getElementById('drawer').scrollTop=st;}}
 
 document.addEventListener('click',e=>{
   const lg=e.target.closest('[data-lang]'); if(lg){setLang(lg.dataset.lang);return;}
