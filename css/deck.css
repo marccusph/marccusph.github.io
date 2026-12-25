@@ -1,0 +1,45 @@
+/* ===== Deck: leque 3D de projetos (js/deck.js) ===== */
+.fw{padding-top:clamp(24px,3vh,40px)}
+.fw-t,.fw-t.long{font-size:clamp(34px,4.4vw,76px);letter-spacing:-.03em}
+.fw-sub{margin-top:14px;font-size:16px}
+.dk{--cw:clamp(170px,min(20.5vw,31svh),340px);--ch:calc(var(--cw)*1.2);position:relative;margin:0 calc(var(--pad)*-1);text-align:center;user-select:none;-webkit-user-select:none}
+.dk-stage{position:relative;height:calc(var(--ch)*1.36);margin-top:clamp(4px,1.4vh,20px);perspective:1100px;overflow:hidden;cursor:grab;touch-action:pan-y;outline:0}
+.dk.grab .dk-stage,.dk.grab .dk-card{cursor:grabbing}
+.dk-stage:focus-visible .dk-frame .pl::before,.dk-stage:focus-visible .dk-frame .pl::after{box-shadow:0 0 0 1px var(--ink)}
+.dk-ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.dk-card{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.085);overflow:hidden;background:var(--surf);cursor:pointer;-webkit-user-drag:none;will-change:transform;transition:none}
+.dk-card::after{content:"";position:absolute;inset:0;background:#121212;opacity:var(--sh,0);pointer-events:none}
+.dk-card img,.dk-card .poster{display:block;width:100%;height:100%;object-fit:cover}
+.dk-logo{display:grid;place-items:center;width:100%;height:100%}
+.dk-card .dk-logo img{height:auto;object-fit:contain}
+.dk-frame{position:absolute;left:50%;top:50%;width:calc(var(--cw)*1.2);height:calc(var(--ch)*1.17);transform:translate(-50%,-50%);pointer-events:none}
+.dk-n{position:absolute;left:0;right:0;top:0;z-index:3;font-size:13px;letter-spacing:.04em;color:var(--mute);font-variant-numeric:tabular-nums}
+.dk-cap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(12px,2vh,24px);padding:0 var(--pad);min-height:84px}
+.dk-name{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,60px);line-height:.95;letter-spacing:-.03em}
+.dk-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.dk-meta span{display:flex;align-items:center;gap:8px}
+.dk-meta span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:14px}
+.dk-ctl{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:clamp(16px,2.4vh,26px)}
+.dk-btn{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;transition:background .35s var(--ease),color .35s,border-color .35s}
+.dk-btn[hidden]{display:none}
+.dk-btn svg{width:18px;height:18px}
+.dk-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dk-btn .i-play,.dk.off .dk-btn .i-pause{display:none}
+.dk.off .dk-btn .i-play{display:block}
+.dk-btn[data-deck=play]{border-color:transparent}
+@media (min-width:761px){.dk-btn[data-deck=play]{margin-right:-58px}}
+.dk-index{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;max-width:1040px;margin:clamp(44px,7vh,84px) auto 0;padding:0 var(--pad)}
+.dk-index a{padding:9px 0;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1px no-repeat;transition:color .3s,background-size .5s var(--ease)}
+.dk-index a:hover,.dk-index a.on{color:var(--ink)}
+.dk-index a.on{background-size:100% 1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.foot{margin-top:clamp(72px,9vw,130px)}
+@media (max-width:760px){
+.dk{--cw:clamp(170px,min(56vw,33svh),300px)}
+.dk-stage{perspective:900px}
+.dk-meta{gap:4px 14px;font-size:12px}
+.dk-meta span+span::before{margin-right:6px}
+.dk-cap{min-height:92px}
+.dk-ctl .pill{height:48px}
+.dk-index{gap:0 20px}
+}

@@ -41,6 +41,8 @@ const ICON = {
   bean:'<ellipse cx="12" cy="12" rx="6.5" ry="8.5" transform="rotate(28 12 12)"/><path d="M9 5.5c2.5 2 1.5 4.5 0 6.5s-2.5 4.5 0 6.5"/>',
   matrix:'<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><path d="m6 12.5 1.5 1.5 2-2.5M12 12.5l1.5 1.5 2-2.5"/>',
   hanger:'<path d="M12 6.5a2 2 0 1 1 1.4 1.9c-.9.3-1.4.9-1.4 1.6v1.5"/><path d="m12 11.5-8 5.2A1.4 1.4 0 0 0 4.8 19.5h14.4a1.4 1.4 0 0 0 .8-2.8z"/>',
+  coins:'<ellipse cx="9" cy="6.5" rx="5.5" ry="2.8"/><path d="M3.5 6.5v4c0 1.5 2.5 2.8 5.5 2.8M3.5 10.5v4c0 1.5 2 2.6 4.6 2.8"/><ellipse cx="15" cy="13" rx="5.5" ry="2.8"/><path d="M9.5 13v4c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-4"/>',
+  chatheart:'<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5A1.5 1.5 0 0 1 20 17h-8l-4.5 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M12 14s-3.6-2.1-3.6-4.6A1.9 1.9 0 0 1 12 8.4a1.9 1.9 0 0 1 3.6 1c0 2.5-3.6 4.6-3.6 4.6z"/>',
   tablet:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
 };
 function svg(name,extra=''){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[name]||''}</svg>`;}
